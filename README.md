@@ -1,14 +1,14 @@
 # Pylox
 
-A small scripting language with an interpreter written in pure Python
+A small scripting language with a tree-walking interpreter in pure Python
 (standard library only). Inspired by Lox, with its own syntax.
 
-This is a learn-by-building project: every step below adds one piece of the
-interpreter and teaches one idea from compiler theory.
+This is a learn-by-building project, developed in short iterations: every
+iteration ends with something you can run.
 
-**Status:** not started. No code yet.
+**Status:** Iteration 1 in progress.
 
-## The language (first version)
+## Target language
 
 ```text
 # Sum 0..4
@@ -27,40 +27,33 @@ if total >= 10 {
 }
 ```
 
-- `let` declares a variable; `=` reassigns it.
-- Integers, double-quoted strings, `+ - * /`, `== != < <= > >=`.
-- `{ }` makes a block; newlines end statements (no semicolons).
-- `#` starts a comment.
-- `print` is a built-in function, not a keyword.
-
-Details (decimals, escapes, booleans, scope rules) are decided when the step
-that needs them arrives.
-
 ## How it works
 
 ```text
-source text -> Lexer -> tokens -> Parser -> AST -> Interpreter -> output
+source -> Lexer -> tokens -> Parser -> AST -> Interpreter -> result
 ```
 
-1. **Lexer** — turns characters into tokens: `let x = 10` becomes
-   `LET IDENTIFIER(x) ASSIGN NUMBER(10) EOF`.
-2. **Parser** — turns tokens into a tree (AST) that shows structure and
-   operator precedence.
-3. **Interpreter** — walks the tree and runs it.
+## Iterations
 
-## Roadmap
+Each iteration is one vertical slice through lexer, parser, and interpreter.
+Build only what the current iteration needs.
 
-- [ ] 1. Tokens and the lexer
-- [ ] 2. Expressions: AST and a recursive-descent parser
-- [ ] 3. Evaluating expressions
-- [ ] 4. Statements, variables, and scope
-- [ ] 5. `if` / `while`
-- [ ] 6. Running files and a REPL
-- [ ] 7. Functions and closures (`fn`)
-- [ ] 8. Arrays and dictionaries
-- [ ] Later: bytecode VM, garbage collection, functional features
+- [ ] 1. **Calculator** — `1 + 2 * (3 - 1)` prints `5`
+- [ ] 2. **Comparisons, booleans, strings** — `"a" + "b" == "ab"` prints `true`
+- [ ] 3. **Variables and statements** — `let x = 1` then `print(x + 1)`; run a script file
+- [ ] 4. **Blocks and scope** — inner `let` shadows outer, `{ }` limits lifetime
+- [ ] 5. **Control flow** — `if` / `else`, `while`; the target program runs
+- [ ] 6. **Functions and closures** — `fn`, `return`, captured variables
+- [ ] 7. **Collections** — arrays and dictionaries
+- [ ] Later — bytecode VM, garbage collection, functional features
 
-Each step ships with its own tests.
+## Definition of done
+
+An iteration is done when:
+
+1. its demo works in the REPL (`python -m pylox`);
+2. all tests pass (`python -m unittest`);
+3. this README is updated and the work is committed.
 
 ## License
 

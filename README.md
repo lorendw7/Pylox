@@ -8,6 +8,16 @@ iteration ends with something you can run.
 
 **Status:** Iteration 1 in progress.
 
+## Setup
+
+Requires [uv](https://docs.astral.sh/uv/). From the project root:
+
+```sh
+uv sync                      # create .venv with Python 3.13
+uv run python -m pylox       # start the REPL
+uv run python -m unittest    # run the tests
+```
+
 ## Target language
 
 ```text
@@ -51,8 +61,8 @@ Build only what the current iteration needs.
 
 An iteration is done when:
 
-1. its demo works in the REPL (`python -m pylox`);
-2. all tests pass (`python -m unittest`);
+1. its demo works in the REPL (`uv run python -m pylox`);
+2. all tests pass (`uv run python -m unittest`);
 3. this README is updated and the work is committed.
 
 ## License

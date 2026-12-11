@@ -1,0 +1,6 @@
+[project]
+name = "pylox"
+version = "0.1.0"
+description = "A small scripting language with a tree-walking interpreter in pure Python"
+requires-python = ">=3.13"
+dependencies = []

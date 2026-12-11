@@ -1,61 +1,67 @@
 # Pylox
 
-A personal programming language project with an interpreter written in Python.
+A small scripting language with an interpreter written in pure Python
+(standard library only). Inspired by Lox, with its own syntax.
 
-Pylox explores a compact scripting language, starting with a tree-walking
-interpreter and a standard-library-only runtime. The language is inspired by Lox
-but has its own syntax and development direction.
+This is a learn-by-building project: every step below adds one piece of the
+interpreter and teaches one idea from compiler theory.
 
-## Status
+**Status:** not started. No code yet.
 
-**Design stage.** This repository currently contains project documentation and
-an MIT license. The lexer, parser, interpreter, command-line interface, and tests
-have not been implemented. There is no installable package or runnable command
-at this stage.
-
-## Planned scope
-
-The first milestone targets variables, arithmetic, comparisons, blocks,
-conditionals, loops, built-in output, script execution, and a REPL. Functions,
-closures, and collections follow after the core interpreter is working.
-
-Bytecode execution, runtime specialization, and functional language features are
-longer-term possibilities. They are not supported features or release commitments.
-
-## Documentation
-
-- [Language design](docs/language.md): proposed syntax, lexical rules, and open decisions.
-- [Architecture](docs/architecture.md): component boundaries, data flow, and verification approach.
-- [Development roadmap](docs/roadmap.md): implementation milestones and possible extensions.
-
-## Repository layout
+## The language (first version)
 
 ```text
-Pylox/
-|-- .gitattributes
-|-- .gitignore
-|-- LICENSE
-|-- README.md
-`-- docs/
-    |-- architecture.md
-    |-- language.md
-    `-- roadmap.md
+# Sum 0..4
+let total = 0
+let i = 0
+
+while i < 5 {
+    total = total + i
+    i = i + 1
+}
+
+if total >= 10 {
+    print("done")
+} else {
+    print(total)
+}
 ```
 
-Implementation modules and tests will be added as development begins. Proposed
-module paths are recorded in the architecture document rather than represented
-as empty files.
+- `let` declares a variable; `=` reassigns it.
+- Integers, double-quoted strings, `+ - * /`, `== != < <= > >=`.
+- `{ }` makes a block; newlines end statements (no semicolons).
+- `#` starts a comment.
+- `print` is a built-in function, not a keyword.
 
-## Development
+Details (decimals, escapes, booleans, scope rules) are decided when the step
+that needs them arrives.
 
-This is a personal development project. Repository documentation is maintained
-in English and describes project behavior, design decisions, and implementation
-status. Keep supported behavior distinct from proposals, and update the relevant
-document when a design or implementation changes.
+## How it works
 
-Python version requirements, environment setup, run commands, and test commands
-will be documented when the first implementation is available.
+```text
+source text -> Lexer -> tokens -> Parser -> AST -> Interpreter -> output
+```
+
+1. **Lexer** — turns characters into tokens: `let x = 10` becomes
+   `LET IDENTIFIER(x) ASSIGN NUMBER(10) EOF`.
+2. **Parser** — turns tokens into a tree (AST) that shows structure and
+   operator precedence.
+3. **Interpreter** — walks the tree and runs it.
+
+## Roadmap
+
+- [ ] 1. Tokens and the lexer
+- [ ] 2. Expressions: AST and a recursive-descent parser
+- [ ] 3. Evaluating expressions
+- [ ] 4. Statements, variables, and scope
+- [ ] 5. `if` / `while`
+- [ ] 6. Running files and a REPL
+- [ ] 7. Functions and closures (`fn`)
+- [ ] 8. Arrays and dictionaries
+- [ ] Later: bytecode VM, garbage collection, functional features
+
+Each step ships with its own tests.
 
 ## License
 
-[MIT](LICENSE). Copyright (c) 2026 lorendw7.
+[MIT](LICENSE)

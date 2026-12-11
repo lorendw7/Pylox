@@ -1,7 +1,8 @@
 # Pylox
 
-A small scripting language with a tree-walking interpreter in pure Python
-(standard library only). Inspired by Lox, with its own syntax.
+A small scripting language, inspired by Lox with its own syntax. The
+interpreter is written in pure Python (standard library only); a bytecode
+virtual machine in C is planned later.
 
 This is a learn-by-building project, developed in short iterations: every
 iteration ends with something you can run.
@@ -55,7 +56,8 @@ Build only what the current iteration needs.
 - [ ] 5. **Control flow** — `if` / `else`, `while`; the target program runs
 - [ ] 6. **Functions and closures** — `fn`, `return`, captured variables
 - [ ] 7. **Collections** — arrays and dictionaries
-- [ ] Later — bytecode VM, garbage collection, functional features
+- [ ] Later — pattern matching, pipelines, a bytecode compiler (Python),
+      a VM and garbage collector (C), generators, tail calls, type inference
 
 ## Definition of done
 
@@ -64,6 +66,23 @@ An iteration is done when:
 1. its demo works in the REPL (`uv run python -m pylox`);
 2. all tests pass (`uv run python -m unittest`);
 3. this README is updated and the work is committed.
+
+## Design documents
+
+Long-term design reference. Where they differ from the iteration list above,
+the iteration list decides what to build next.
+
+- [Language design](docs/language.md) — syntax, lexical rules, open decisions
+- [Architecture](docs/architecture.md) — components, Python/C split, bytecode contract
+- [Roadmap](docs/roadmap.md) — milestones beyond the core interpreter
+- [Lesson plan](docs/lessons.md) — estimated lesson sizes per milestone
+
+## Website
+
+`site/` is a static bilingual project page (open `site/index.html`; no build
+step). The GitHub Actions workflow publishes it to GitHub Pages when `site/`
+changes on `main`. Update `completed` in `site/data.js` to advance its progress
+map.
 
 ## License
 
